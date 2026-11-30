@@ -1,6 +1,6 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,8 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/family-guide.css">
 
 <style>
 /* =========================================
@@ -46,52 +44,12 @@
 }
 
 /* =========================================
-   BACKGROUND BORDER IMAGE
-========================================= */
-
-.lion-template {
-    position: relative !important;
-    isolation: isolate !important;
-    z-index: 0 !important;
-
-    width: 700px;
-    max-width: 100%;
-    margin: 40px auto;
-
-    overflow: visible !important;
-    box-sizing: border-box;
-}
-
-/* BORDER IMAGE */
-
-.lion-template::before {
-    content: "";
-    position: absolute;
-    inset: -12px;
-    z-index: -1;
-
-    background-image: url("https://cdna.artstation.com/p/assets/images/images/016/069/712/large/melissa-baha-strange-planet.jpg?1550768463");
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M 10,0 H 90 A 10,10 0 0 0 100,10 V 90 A 10,10 0 0 0 90,100 H 10 A 10,10 0 0 0 0,90 V 10 A 10,10 0 0 0 10,0 Z'/%3E%3C/svg%3E");
-
-    -webkit-mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-
-    pointer-events: none;
-}
-
-/* =========================================
    MAIN IMAGE
 ========================================= */
 
 .lion-family-panel {
     width: 100%;
     position: relative;
-    z-index: 1;
     background: #100d0e;
     border: 1px solid #8b6870;
     outline: 1px solid #b69a69;
@@ -222,27 +180,67 @@
 
 /* =========================================
    EXPANDED INFORMATION PANEL
+   MOVING BACKGROUND IMAGE
 ========================================= */
 
 .lion-family-content {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
     padding: 45px 50px;
-    background:
+
+    background-image:
         linear-gradient(
             145deg,
-            #1c1518,
-            #100d0e 60%,
-            #211519
-        );
+            rgba(28, 21, 24, .90),
+            rgba(16, 13, 14, .94) 60%,
+            rgba(33, 21, 25, .90)
+        ),
+        url("https://cdna.artstation.com/p/assets/images/images/016/069/712/large/melissa-baha-strange-planet.jpg?1550768463");
+
+    background-size:
+        100% 100%,
+        150% auto;
+
+    background-position:
+        center,
+        0% center;
+
+    background-repeat: no-repeat, no-repeat;
+
     border-top: 2px solid #a77d84;
     box-sizing: border-box;
-    animation: lion-reveal .8s ease both;
+
+    animation:
+        lion-reveal .8s ease both,
+        lion-background-move 35s ease-in-out infinite alternate;
 }
+
+/* BACKGROUND MOVEMENT */
+
+@keyframes lion-background-move {
+    from {
+        background-position:
+            center,
+            0% center;
+    }
+
+    to {
+        background-position:
+            center,
+            100% center;
+    }
+}
+
+/* REVEAL ANIMATION */
 
 @keyframes lion-reveal {
     from {
         opacity: 0;
         transform: translateY(-12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -455,7 +453,6 @@
     .lion-member-status {
         font-size: 7px;
     }
-
 }
 </style>
 </head>
@@ -464,13 +461,11 @@
 
 <div class="lion-family">
 
-   <div class="lion-template">
-
     <details class="lion-family-panel">
 
         <summary class="lion-family-cover">
 
-            <img src="https://cdnb.artstation.com/p/assets/images/images/052/432/411/large/victor-garcia-lion-king2-victor.jpg?1659775233">
+            <img src="https://cdnb.artstation.com/p/assets/images/images/052/432/411/large/victor-garcia-lion-king2-victor.jpg?1659775233" alt="Lion">
 
             <div class="lion-image-overlay"></div>
 
@@ -565,8 +560,6 @@
         </div>
 
     </details>
-
-   </div>
 
 </div>
 
