@@ -518,6 +518,215 @@
         font-size: 7px;
     }
 }
+
+
+/* =========================================
+   MYBB COMPATIBILITY OVERRIDES
+   PRESERVE ORIGINAL MATANZA DESIGN
+========================================= */
+
+.lion-family,
+.lion-family *,
+.lion-family *::before,
+.lion-family *::after {
+    box-sizing: border-box !important;
+}
+
+.lion-family {
+    width: 700px !important;
+    max-width: 100% !important;
+    margin: 40px auto !important;
+    padding: 0 !important;
+    position: relative !important;
+    font-family: Georgia, serif !important;
+    color: #d8c6c8 !important;
+    text-align: left;
+}
+
+/* DETAILS AND SUMMARY RESET */
+
+.lion-family details {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.lion-family summary {
+    display: block !important;
+    list-style: none !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+}
+
+.lion-family summary::-webkit-details-marker {
+    display: none !important;
+}
+
+.lion-family summary::marker {
+    content: "" !important;
+}
+
+/* MAIN COVER */
+
+.lion-family-panel {
+    width: 100% !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.lion-family-cover {
+    display: block !important;
+    width: 100% !important;
+    height: 550px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.lion-family-cover img {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* COVER TEXT */
+
+.lion-cover-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+}
+
+/* EXPANDED FAMILY CONTENT */
+
+.lion-family-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 45px 50px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    text-align: left !important;
+}
+
+/* INFORMATION GRID */
+
+.lion-info-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+}
+
+.lion-info {
+    min-width: 0 !important;
+}
+
+/* FAMILY MEMBER LISTS */
+
+.lion-member-list {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+}
+
+.lion-member {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.lion-member > div {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.lion-member strong,
+.lion-member span {
+    text-align: left;
+}
+
+/* TOGGLE HEADINGS */
+
+.lion-family .lion-traditions-title {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 58px !important;
+    padding: 18px 22px !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+    text-align: left !important;
+}
+
+/* TOGGLE CONTENT */
+
+.lion-family .lion-traditions-content {
+    display: block;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+.lion-family .lion-tradition-section {
+    display: block !important;
+    width: 100% !important;
+}
+
+.lion-family .lion-tradition-section h3 {
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+}
+
+.lion-family .lion-tradition-section p {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* FOOTER */
+
+.lion-family .lion-footer {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 720px) {
+    .lion-family {
+        width: 100% !important;
+    }
+
+    .lion-family-cover {
+        height: 420px !important;
+    }
+
+    .lion-family-content {
+        padding: 30px 20px !important;
+    }
+
+    .lion-info-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .lion-member {
+        gap: 10px !important;
+        padding: 14px 10px !important;
+    }
+}
 </style>
 </head>
 
@@ -648,6 +857,7 @@
                     </div>
                     <span class="lion-member-status">THE BLOODLINE</span>
                 </div>
+            </div>
                
 <div class="lion-heading lion-members-heading">
                 <span class="lion-eyebrow">LOYALTY ABOVE ALL ELSE</span>
@@ -674,9 +884,6 @@
                     </div>
                     <span class="lion-member-status">THE HANDMAIDS</span>
                 </div>
-
-
-            </div>
 
 <!-- TRADITIONS & CUSTOMS TOGGLE -->
 <details class="lion-traditions">
