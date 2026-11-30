@@ -1,1 +1,402 @@
+/* =========================================
+   MATANZA FAMILY GUIDE
+   BLACK / MUTED ROSE / ANTIQUE GOLD
+========================================= */
 
+.lion-family {
+    width: 700px;
+    max-width: 100%;
+    margin: 40px auto;
+    position: relative;
+    font-family: Georgia, serif;
+    color: #d8c6c8;
+    box-sizing: border-box;
+}
+
+/* REMOVE DEFAULT DETAILS MARKER */
+
+.lion-family summary {
+    list-style: none !important;
+    cursor: pointer;
+}
+
+.lion-family summary::-webkit-details-marker {
+    display: none !important;
+}
+
+.lion-family summary::marker {
+    content: "";
+}
+
+/* =========================================
+   MAIN IMAGE
+========================================= */
+
+.lion-family-panel {
+    width: 100%;
+    position: relative;
+    background: #100d0e;
+    border: 1px solid #8b6870;
+    outline: 1px solid #b69a69;
+    outline-offset: 5px;
+    box-sizing: border-box;
+}
+
+.lion-family-cover {
+    width: 100%;
+    height: 550px;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #171113;
+    box-sizing: border-box;
+}
+
+/* IMAGE */
+
+.lion-family-cover img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(100%) brightness(65%);
+    transition: filter 1s ease,
+                transform 1.2s ease;
+}
+
+/* HOVER IMAGE */
+
+.lion-family-cover:hover img {
+    filter: grayscale(0%) brightness(65%);
+    transform: scale(1.045);
+}
+
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
+
+.lion-image-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            to top,
+            rgba(12, 8, 10, .97) 0%,
+            rgba(43, 24, 30, .65) 35%,
+            rgba(12, 8, 10, .05) 100%
+        );
+    transition: background 1s ease;
+}
+
+.lion-family-cover:hover .lion-image-overlay {
+    background:
+        linear-gradient(
+            to top,
+            rgba(12, 8, 10, .98) 0%,
+            rgba(95, 48, 62, .55) 45%,
+            rgba(12, 8, 10, .1) 100%
+        );
+}
+
+/* =========================================
+   COVER TITLE
+========================================= */
+
+.lion-cover-title {
+    position: absolute;
+    left: 30px;
+    right: 30px;
+    bottom: 45px;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.lion-eyebrow {
+    display: block;
+    color: #c3a878;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.lion-family-name {
+    display: block;
+    color: #e6c6cc;
+    font-size: 52px;
+    font-style: italic;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    text-shadow: 0 2px 15px #000;
+}
+
+.lion-subtitle {
+    color: #c6a6ab;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.lion-expand {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: 1px solid #b69a69;
+    color: #d8c6c8;
+    font-size: 9px;
+    letter-spacing: 3px;
+    transition: all .5s ease;
+}
+
+/* HOVER TITLE */
+
+.lion-family-cover:hover .lion-expand {
+    background: #875d68;
+    color: #fff;
+    border-color: #e1c18b;
+    letter-spacing: 5px;
+}
+
+/* =========================================
+   EXPANDED INFORMATION PANEL
+========================================= */
+
+.lion-family-content {
+    padding: 45px 50px;
+    background:
+        linear-gradient(
+            145deg,
+            #1c1518,
+            #100d0e 60%,
+            #211519
+        );
+    border-top: 2px solid #a77d84;
+    box-sizing: border-box;
+    animation: lux-reveal .8s ease both;
+}
+
+@keyframes lion-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.lion-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lion-section-title {
+    margin-top: 12px;
+    color: #dfbdc4;
+    font-size: 32px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.lion-divider {
+    width: 100px;
+    height: 1px;
+    margin: 20px auto 0;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #b69a69,
+        transparent
+    );
+}
+
+/* =========================================
+   FAMILY INTRODUCTION
+========================================= */
+
+.lion-introduction {
+    max-width: 480px;
+    margin: 0 auto 35px;
+    color: #b9a8aa;
+    font-size: 13px;
+    line-height: 2;
+    text-align: center;
+    letter-spacing: .4px;
+}
+
+/* =========================================
+   FAMILY INFORMATION GRID
+========================================= */
+
+.lion-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 30px 0 50px;
+}
+
+.lion-info {
+    padding: 20px 12px;
+    text-align: center;
+    background: rgba(142, 91, 105, .09);
+    border: 1px solid rgba(182, 154, 105, .3);
+    transition: background .4s ease,
+                border-color .4s ease,
+                transform .4s ease;
+}
+
+.lion-info:hover {
+    background: rgba(142, 91, 105, .2);
+    border-color: #b69a69;
+    transform: translateY(-4px);
+}
+
+.lion-info span {
+    display: block;
+    margin-bottom: 10px;
+    color: #b69a69;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.lion-info strong {
+    display: block;
+    color: #dec5ca;
+    font-size: 13px;
+    font-weight: normal;
+    font-style: italic;
+}
+
+/* =========================================
+   FAMILY MEMBERS
+========================================= */
+
+.lion-members-heading {
+    margin-top: 20px;
+}
+
+.lion-member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lion-member {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    background: rgba(255, 255, 255, .025);
+    border-left: 2px solid #98717a;
+    transition: all .4s ease;
+}
+
+.lion-member:hover {
+    background: rgba(142, 91, 105, .15);
+    border-left-color: #d3b47f;
+    padding-left: 25px;
+}
+
+.lion-member-number {
+    color: #b69a69;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.lion-member div {
+    flex: 1;
+}
+
+.lion-member strong {
+    display: block;
+    color: #e0c5ca;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.lion-member div span {
+    display: block;
+    margin-top: 5px;
+    color: #99878b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.lion-member-status {
+    color: #b69a69;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.lion-footer {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(182, 154, 105, .3);
+    color: #b69a69;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.lion-footer span {
+    padding: 0 10px;
+    color: #d9aab4;
+}
+
+/* =========================================
+   RESPONSIVE / MYBB PROTECTION
+========================================= */
+
+.lion-family *,
+.lion-family *::before,
+.lion-family *::after {
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 720px) {
+
+    .lion-family {
+        width: 100%;
+    }
+
+    .lion-family-cover {
+        height: 420px;
+    }
+
+    .lion-family-name {
+        font-size: 36px;
+    }
+
+    .lion-family-content {
+        padding: 30px 20px;
+    }
+
+    .lion-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lion-member {
+        gap: 10px;
+        padding: 14px 10px;
+    }
+
+    .lion-member-status {
+        font-size: 7px;
+    }
+
+}
